@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- 日志目录 -->
+    <property name="LOG_DIR" value="logs"/>
+
+    <!-- 控制台appender -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- 按执行ID分离的文件appender -->
+    <appender name="EXECUTION_FILE" class="com.filesync.util.PerExecutionFileAppender"/>
+
+    <!-- 根日志：DEBUG级别，输出到控制台和文件 -->
+    <root level="DEBUG">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="EXECUTION_FILE"/>
+    </root>
+
+    <!-- FileSync日志 -->
+    <logger name="com.filesync" level="DEBUG" additivity="false">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="EXECUTION_FILE"/>
+    </logger>
+
+    <!-- 第三方库日志 -->
+    <logger name="org.yaml" level="WARN"/>
+</configuration>
